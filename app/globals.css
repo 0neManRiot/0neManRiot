@@ -1,26 +1,129 @@
 @import "tailwindcss";
+@import "../tokens.css"; /* Hallmark editorial · Linen · Manifesto */
 
+/* ── Tailwind @theme (Hallmark + legacy aliases) ─────────── */
+@theme {
+  /* Hallmark OKLCH tokens */
+  --color-paper:       oklch(97%  0.008 85);
+  --color-paper-2:     oklch(93%  0.012 85);
+  --color-paper-dark:  oklch(22%  0.040 254);
+  --color-ink:         oklch(15%  0.050 254);
+  --color-ink-2:       oklch(38%  0.060 254);
+  --color-ink-3:       oklch(58%  0.040 254);
+  --color-accent:      oklch(48%  0.130 254);
+  --color-accent-deep: oklch(29%  0.100 255);
+  --color-warm:        oklch(43%  0.070 50);
+  --color-warm-soft:   oklch(68%  0.060 55);
+  --color-rule:        oklch(86%  0.010 85);
+  --color-rule-dark:   oklch(30%  0.040 254);
+  /* Legacy aliases — keep non-redesigned components rendering */
+  --color-blue:        oklch(48%  0.130 254);
+  --color-blue-deep:   oklch(29%  0.100 255);
+  --color-brown:       oklch(43%  0.070 50);
+  --color-brown-soft:  oklch(68%  0.060 55);
+  --color-cream:       oklch(97%  0.008 85);
+  --color-white:       #ffffff;
+  --font-poppins:      var(--font-poppins);
+}
+
+/* ── Legacy aliases in :root for var() consumers ────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-blue:       var(--color-accent);
+  --color-blue-deep:  var(--color-accent-deep);
+  --color-brown:      var(--color-warm);
+  --color-brown-soft: var(--color-warm-soft);
+  --color-cream:      var(--color-paper);
+  --color-white:      #ffffff;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ── Reset ───────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  overflow-x: hidden;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-poppins), system-ui, sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Reduced motion ──────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Editorial utilities ─────────────────────────────────── */
+.bleed-ink {
+  background-color: var(--color-paper-dark);
+  color: var(--color-paper);
+}
+
+.editorial-rule {
+  border: none;
+  border-top: 1px solid var(--color-rule);
+}
+
+/* Footer/colophon link hover */
+.colophon-link {
+  color: var(--color-rule-dark);
+  text-decoration: none;
+  transition: color 200ms;
+}
+.colophon-link:hover {
+  color: var(--color-paper);
+}
+
+/* ── Noise overlay ───────────────────────────────────────── */
+.noise-overlay {
+  position: relative;
+}
+.noise-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── Clip reveal ─────────────────────────────────────────── */
+.clip-reveal {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.clip-reveal.revealed {
+  clip-path: inset(0 0 0% 0);
+}
+
+/* ── Text utilities ──────────────────────────────────────── */
+.text-outlined {
+  -webkit-text-stroke: 2px currentColor;
+  color: transparent;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }

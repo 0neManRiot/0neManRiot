@@ -1,0 +1,35 @@
+[
+  {
+    "run": 1,
+    "date": "2026-05-20",
+    "verb": "redesign",
+    "target": "./landing-page",
+    "mood": "editorial",
+    "genre": "editorial",
+    "macrostructure": "Manifesto",
+    "theme": "Linen",
+    "nav": "N6",
+    "footer": "Ft4",
+    "enrichment": "none",
+    "stamp": "/* Hallmark · genre: editorial · macrostructure: Manifesto · theme: Linen · nav: N6 · footer: Ft4 */",
+    "files_modified": [
+      "tokens.css",
+      "app/globals.css",
+      "components/Nav.tsx",
+      "components/Hero.tsx",
+      "components/Testimonials.tsx",
+      "components/Pricing.tsx",
+      "components/CTABanner.tsx",
+      "components/Footer.tsx"
+    ],
+    "pre_emit_scores": {
+      "P": 5,
+      "H": 5,
+      "E": 4,
+      "S": 5,
+      "R": 5,
+      "V": 5
+    },
+    "notes": "Redesigned Hero as Manifesto bleed-ink declaration (--color-paper-dark ground, all-caps headline rotated -1.5deg, warm color-block on 'THINKS.', horizontal sweep reveal, typographic CTAs). Nav converted to N6 newspaper masthead (issue line in small-caps serif above, centered AURA wordmark, double rule below). Testimonials converted from draggable carousel to T1 pull-quote with marginalia + three-column typographic secondary stack. Pricing converted from rounded card grid to F3 hairline-ruled HTML table with small-caps tier headers. CTABanner converted to C3 typographic link CTA (word + underline, no filled button). Footer converted to Ft4 dense colophon (position statement, product/company columns, bottom colophon line in small-caps serif)."
+  }
+]
